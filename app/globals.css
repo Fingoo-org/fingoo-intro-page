@@ -1,16 +1,159 @@
 @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
+@tailwind components;
+@tailwind utilities;
 
-html, body {
-  scrollbar-gutter: stable;
+@layer base {
+  :root {
+    --mint: #6ccabf;
+    --neon: #30dccb;
+    --bevel: #28aa9d;
+    --ink: #243331;
+    --muted: #657471;
+    --line: #e5eeeb;
+    --soft: #f0faf8;
+    --peach: #fdeae2;
+  }
+
+  /* 모서리를 깎은 게임풍 모양. --cut으로 깎는 크기를 정하고 clip-path에 사용한다. */
+  *,
+  ::before,
+  ::after {
+    --chamfer: polygon(
+      var(--cut) 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut)),
+      0 var(--cut)
+    );
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-pretendard), "Apple SD Gothic Neo", "Noto Sans KR",
+      "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+  }
+
+  p {
+    color: var(--muted);
+    letter-spacing: -0.018em;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #167c72;
+    outline-offset: 5px;
+  }
 }
 
-/* Radix scrollLock padding-right 무시 */
-body {
-  padding-right: 0 !important;
+@layer components {
+  .shell {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 30px;
+  }
+
+  .brand {
+    font-family: var(--font-giants), "Apple SD Gothic Neo", "Malgun Gothic",
+      sans-serif;
+    font-weight: 700;
+    font-synthesis: none;
+  }
+
+  /* 아래쪽에 두께감이 있는 버튼 */
+  .game-button {
+    --cut: 7px;
+    --bevel-size: 5px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 25px 15px;
+    background: var(--neon);
+    box-shadow: inset 0 calc(var(--bevel-size) * -1) 0 var(--bevel);
+    clip-path: var(--chamfer);
+    color: #163d39;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+    transition: transform 0.15s, filter 0.15s;
+  }
+
+  .game-button:hover {
+    filter: brightness(0.98);
+    transform: translateY(-1px);
+  }
+
+  .game-button:active {
+    --bevel-size: 2px;
+    transform: translateY(3px);
+  }
+
+  .game-button:disabled {
+    background: #dde6e3;
+    box-shadow: inset 0 -4px #c5d0cc;
+    color: #82918c;
+    cursor: default;
+    filter: none;
+    transform: none;
+  }
+
+  .game-button-outline {
+    isolation: isolate;
+    background: #d6e6e2;
+    box-shadow: none;
+    color: #377c73;
+  }
+
+  .game-button-outline::before {
+    --cut: 6px;
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    background: #fff;
+    clip-path: var(--chamfer);
+  }
 }
 
-body[data-scroll-locked] {
-  padding-right: 0 !important;
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+  .shell {
+    padding-inline: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .shell {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .game-button {
+    transition: none;
+  }
 }

@@ -1,22 +1,26 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { cn } from "@/lib/utils";
 import Script from "next/script";
-import { Providers } from "./providers";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-
-const myFont = localFont({
+const pretendard = localFont({
   src: "./PretendardVariable.woff2",
+  weight: "45 920",
   display: "swap",
   variable: "--font-pretendard",
 });
 
+// 로고("핀구") 전용. 사용 조건은 public/licenses/THIRD-PARTY-NOTICES.txt 참고
+const giants = localFont({
+  src: "./fonts/Giants-Bold.woff2",
+  weight: "700",
+  display: "swap",
+  variable: "--font-giants",
+});
+
 export const metadata: Metadata = {
-  title: "Fingoo",
-  description: "나만의 투자분석 친구, Fingoo",
+  title: "핀구 : 하루 5분 투자학습",
+  description: "핀구와 함께 하루 5분, 게임처럼 투자 공부를 시작해요.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -28,16 +32,18 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={cn(myFont.variable, "font-pretendard", inter.className)}>
-        <Providers>{children}</Providers>
-      </body>
+    <html lang="ko" className={`${pretendard.variable} ${giants.variable}`}>
+      <body>{children}</body>
       <Script
         async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7019952761112111`}
