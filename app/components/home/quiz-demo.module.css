@@ -1,0 +1,161 @@
+.quiz {
+  width: min(100%, 425px);
+  padding: 25px;
+  border: 1px solid #d9e7e3;
+  border-radius: 7px;
+  background: #fff;
+  text-align: left;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.progress {
+  flex: 1;
+  height: 12px;
+  border-radius: 20px;
+  background: #e8eeec;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  transition: width 0.3s;
+}
+
+.hearts {
+  color: #f15b65;
+  font-size: 18px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #e59b55;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.quiz h3 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.quiz p {
+  min-height: 42px;
+  margin: 9px 0 18px;
+  font-size: 14px;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.column {
+  display: grid;
+  gap: 12px;
+}
+
+.column button {
+  min-height: 51px;
+  padding: 8px 6px;
+  border: 1.5px solid #dce8e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #263836;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  transition: 0.16s;
+}
+
+.column button[data-state="idle"]:hover {
+  border-color: var(--mint);
+  background: #f7fcfa;
+}
+
+.column button[data-state="selected"] {
+  border: 2px solid #67c9bd;
+  background: #e8f9f6;
+  color: #267e74;
+}
+
+.column button[data-state="correct"] {
+  border-color: var(--mint);
+  background: #e8f9f6;
+  color: #25887c;
+  opacity: 0.68;
+  cursor: default;
+}
+
+.column button[data-state="wrong"] {
+  border: 2px solid #f7787c;
+  background: #fff1f2;
+  color: #267e74;
+}
+
+.message {
+  min-height: 23px;
+  margin-top: 10px;
+  color: #5b8f85;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.finish {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 19px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .quiz {
+    padding: 19px 16px;
+  }
+  .top {
+    margin-bottom: 17px;
+  }
+  .quiz h3 {
+    font-size: 20px;
+  }
+  .match,
+  .column {
+    gap: 10px;
+  }
+  .column button {
+    min-height: 49px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .quiz {
+    padding: 15px 12px;
+  }
+  .match {
+    gap: 8px;
+  }
+  .column button {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column button,
+  .progress span {
+    transition: none;
+  }
+}

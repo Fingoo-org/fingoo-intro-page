@@ -1,0 +1,85 @@
+.footer {
+  padding: 38px 0 25px;
+  border-top: 1px solid #e7efec;
+  background: #f8fbfa;
+  color: #6a7c76;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.grid h3 {
+  margin: 4px 0 12px;
+  color: #36554c;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.grid a {
+  display: block;
+  font-weight: 600;
+  line-height: 2;
+}
+
+.grid a:hover {
+  color: #237e73;
+  text-decoration: underline;
+}
+
+.grid .brand {
+  display: inline-flex;
+  margin-bottom: 14px;
+  color: #287e74;
+  font-size: 25px;
+}
+
+.grid p {
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #e0e9e5;
+  color: #789089;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 18px;
+  }
+  .grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .grid h3 {
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+  .grid a {
+    font-size: 13px;
+  }
+  .grid .brand {
+    font-size: 26px;
+  }
+  .grid p {
+    font-size: 12px;
+  }
+  .bottom {
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 11px;
+  }
+}

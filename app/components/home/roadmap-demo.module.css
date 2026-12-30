@@ -1,0 +1,497 @@
+.roadmap {
+  --candle-red: #ff626d;
+  --candle-red-depth: #d84957;
+  --candle-blue: #4d92e3;
+  --candle-blue-depth: #3379c3;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 430px);
+  padding: 14px;
+  border: 1px solid #dde8e9;
+  border-radius: 8px;
+  background-color: #f0f5f8;
+  background-image: linear-gradient(#dfe8eb 1px, transparent 1px),
+    linear-gradient(90deg, #dfe8eb 1px, transparent 1px);
+  background-position: 9px 9px;
+  background-size: 42px 42px;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* 상단 상태: 연속 학습일, 코인, 하트 */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 7px 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.days {
+  color: #3d8ce2;
+}
+
+.coins {
+  color: #e5a92a;
+}
+
+.hearts {
+  color: #f04b5a;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px #d74250;
+}
+
+.hearts span {
+  color: #b0b5b6;
+  text-shadow: 0 1px #8d999b;
+}
+
+.calendar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 3px);
+  place-content: center;
+  gap: 2px;
+  width: 16px;
+  height: 15px;
+  border: 2px solid #428ce0;
+  border-top-width: 4px;
+  border-radius: 3px;
+}
+
+.calendar::before,
+.calendar::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: #428ce0;
+}
+
+.calendar::before {
+  left: 2px;
+}
+
+.calendar::after {
+  right: 2px;
+}
+
+.calendar b {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: #8eb9eb;
+}
+
+.coinStack {
+  width: 16px;
+  height: 11px;
+  margin: -4px 1px 0 0;
+  border: 1px solid #f3b940;
+  border-radius: 50%;
+  background: #ffd565;
+  box-shadow: 0 3px 0 #e5a32f, 0 6px 0 #e5a32f;
+}
+
+/* 챕터 배너 */
+.chapter {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 10px 14px 14px;
+  background: #dba187;
+  color: #413a36;
+  --cut: 9px;
+  clip-path: var(--chamfer);
+}
+
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 5px;
+  z-index: -1;
+  background: #fde8dc;
+  --cut: 8px;
+  clip-path: var(--chamfer);
+}
+
+.gift {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 24px;
+  margin: 12px 5px 0 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #e5866a 0 37%,
+    #ffe0c1 37% 62%,
+    #d86b51 62%
+  );
+  box-shadow: inset -4px -3px rgba(133, 53, 32, 0.13);
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  left: 0;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #f5a78c 0 37%,
+    #ffe8cc 37% 62%,
+    #e5896f 62%
+  );
+  box-shadow: 0 2px rgba(140, 72, 40, 0.12);
+}
+
+.gift b::before,
+.gift b::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 16px;
+  height: 12px;
+  border: 2px solid #f4b49f;
+  background: #e18b72;
+}
+
+.gift b::before {
+  left: 4px;
+  border-radius: 8px 8px 3px 7px;
+  transform: rotate(27deg);
+}
+
+.gift b::after {
+  right: 4px;
+  border-radius: 8px 8px 7px 3px;
+  transform: rotate(-27deg);
+}
+
+.chapterTitle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid #edc8b4;
+  line-height: 1.35;
+}
+
+.chapterTitle small {
+  color: #805c4b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chapterTitle strong {
+  color: #423a34;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.chapterArrow {
+  flex: none;
+  color: #d18a6c;
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* 캔들 모양 학습 지도 */
+.map {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 100%;
+  height: 203px;
+}
+
+.node {
+  --face: var(--candle-red);
+  --edge: var(--candle-red-depth);
+  --wick: var(--candle-red);
+  --shine: #ffa3a7;
+  --corner: 8px;
+  --depth: 5px;
+
+  position: absolute;
+  display: grid;
+  place-items: stretch;
+  width: 16.6%;
+}
+
+.node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--wick);
+  transform: translateX(-50%);
+}
+
+.done {
+  --face: var(--candle-blue);
+  --edge: var(--candle-blue-depth);
+  --wick: var(--candle-blue);
+  --shine: #8dc1f3;
+  bottom: 0;
+  left: 5%;
+  height: 34%;
+}
+
+.lessonTwo {
+  bottom: 7%;
+  left: 28%;
+  height: 69%;
+}
+
+.lessonThree {
+  bottom: 22%;
+  left: 51%;
+  height: 75%;
+}
+
+.next {
+  --face: var(--neon);
+  --edge: var(--bevel);
+  --wick: #83cfc5;
+  bottom: 36%;
+  left: 76%;
+  height: 35%;
+}
+
+.body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin: 12px 0;
+  background: var(--edge);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  --cut: var(--corner);
+  clip-path: var(--chamfer);
+}
+
+.body::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--depth) var(--depth) 0;
+  z-index: -1;
+  background: var(--face);
+  clip-path: polygon(
+    var(--corner) 0,
+    100% 0,
+    100% 100%,
+    var(--corner) 100%,
+    0 calc(100% - var(--corner)),
+    0 var(--corner)
+  );
+}
+
+.body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 43%;
+  height: 29px;
+  background: var(--shine);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  opacity: 0.75;
+}
+
+.next .body::after {
+  display: none;
+}
+
+.body span {
+  position: relative;
+  transform: translate(-1px, -1px);
+}
+
+.play {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #fff;
+}
+
+/* 하단 세션 카드 */
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: none;
+  gap: 12px;
+  padding: 14px;
+  background: #cbe5df;
+  --cut: 7px;
+  clip-path: var(--chamfer);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--soft);
+  --cut: 6px;
+  clip-path: var(--chamfer);
+}
+
+.details {
+  display: grid;
+  gap: 4px;
+  line-height: 1.3;
+}
+
+.details small {
+  color: #526968;
+  font-size: 12px;
+}
+
+.details strong {
+  color: #32434d;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.start {
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px 12px;
+  font-size: 14px;
+}
+
+.cost {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cost b {
+  color: #f13d45;
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .roadmap {
+    gap: 10px;
+    padding: 11px;
+    background-size: 37px 37px;
+  }
+  .stats {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .hearts {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .chapter {
+    gap: 9px;
+    min-height: 62px;
+    padding: 9px 12px 13px;
+  }
+  .gift {
+    width: 30px;
+  }
+  .chapterTitle {
+    padding-left: 9px;
+  }
+  .chapterTitle small {
+    font-size: 11px;
+  }
+  .chapterTitle strong {
+    font-size: 15px;
+  }
+  .map {
+    height: clamp(162px, 48vw, 203px);
+  }
+  .node {
+    --corner: 6px;
+    --depth: 4px;
+  }
+  .body {
+    margin: 10px 0;
+    font-size: 15px;
+  }
+  .body::after {
+    height: 24px;
+  }
+  .panel {
+    gap: 10px;
+    padding: 12px;
+  }
+  .details strong {
+    font-size: 16px;
+  }
+  .start {
+    font-size: 13px;
+  }
+  .cost b {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .roadmap {
+    gap: 9px;
+    padding: 9px;
+  }
+  .stats {
+    font-size: 12px;
+  }
+  .chapterTitle strong {
+    font-size: 14px;
+  }
+  .map {
+    height: 157px;
+  }
+  .body {
+    font-size: 14px;
+  }
+  .panel {
+    padding: 10px;
+  }
+  .start {
+    padding-inline: 7px;
+  }
+}

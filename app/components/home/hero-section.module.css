@@ -1,0 +1,330 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "art copy"
+    "art actions";
+  gap: 22px 48px;
+  min-height: 550px;
+  padding: 52px 0 64px;
+}
+
+/* 캐릭터와 주변 장식 */
+.art {
+  grid-area: art;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 480px;
+  height: 430px;
+}
+
+.disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -3;
+  width: min(85%, 370px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--soft);
+  transform: translate(-50%, -50%);
+}
+
+.ring {
+  position: absolute;
+  top: 10%;
+  left: 9%;
+  z-index: -2;
+  width: 66px;
+  height: 66px;
+  border: 2px solid #dbf5f0;
+  border-radius: 50%;
+}
+
+.float {
+  position: absolute;
+  z-index: -1;
+  animation: drift 4s ease-in-out infinite;
+}
+
+.chart {
+  top: 29%;
+  left: 3%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: 105px;
+  height: 85px;
+  padding: 17px 13px;
+  border: 1px solid #d5ebe7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 0 #e3f0ed;
+  transform: rotate(-9deg);
+}
+
+.chart i {
+  position: relative;
+  width: 18px;
+  border-radius: 3px;
+  background: #fc7b82;
+  box-shadow: inset -4px 0 #ed6872;
+}
+
+.chart i::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 7px;
+  width: 3px;
+  height: calc(100% + 21px);
+  border-radius: 2px;
+  background: inherit;
+}
+
+.chart i:nth-child(1) {
+  height: 27px;
+  background: #60c9bd;
+  box-shadow: inset -4px 0 #43b9ac;
+}
+
+.chart i:nth-child(2) {
+  height: 40px;
+}
+
+.chart i:nth-child(3) {
+  height: 56px;
+}
+
+.coin {
+  top: 12%;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 6px solid #f2b83c;
+  border-radius: 50%;
+  background: #ffd573;
+  box-shadow: 4px 7px 0 #d99b31;
+  color: #a97519;
+  font-size: 38px;
+  font-weight: 900;
+  transform: rotate(14deg);
+  animation-delay: -1s;
+}
+
+.spark {
+  right: 7%;
+  bottom: 13%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: #e6af87;
+  font-size: 43px;
+  line-height: 1;
+  animation-delay: -2s;
+}
+
+.dot {
+  bottom: 16%;
+  left: 19%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffdbc6;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* 문구와 버튼 */
+.copy {
+  grid-area: copy;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.copy h1 {
+  color: #213634;
+  font-size: clamp(47px, 5.4vw, 66px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.058em;
+}
+
+.copy h1 span {
+  color: #278e82;
+}
+
+.copy p {
+  max-width: 380px;
+  margin: 20px auto 0;
+  color: #596b67;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.actions {
+  grid-area: actions;
+  display: grid;
+  gap: 11px;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+.action {
+  min-height: 55px;
+  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "copy"
+      "art"
+      "actions";
+    gap: 13px;
+    min-height: 0;
+    padding: 29px 0 40px;
+  }
+
+  .art {
+    max-width: 375px;
+    height: clamp(205px, 64vw, 310px);
+  }
+  .disc {
+    width: auto;
+    height: 89%;
+  }
+  .ring {
+    top: 8%;
+    left: 10%;
+    width: 53px;
+    height: 53px;
+  }
+  .chart {
+    top: 30%;
+    left: 6%;
+    gap: 8px;
+    width: 77px;
+    height: 67px;
+    padding: 7px 5px;
+  }
+  .chart i {
+    width: 13px;
+  }
+  .chart i::before {
+    top: -7px;
+    left: 5px;
+    height: calc(100% + 14px);
+  }
+  .chart i:nth-child(1) {
+    height: 22px;
+  }
+  .chart i:nth-child(2) {
+    height: 30px;
+  }
+  .chart i:nth-child(3) {
+    height: 43px;
+  }
+  .coin {
+    right: 10%;
+    width: 51px;
+    height: 51px;
+    border-width: 4px;
+    box-shadow: 3px 4px 0 #d99b31;
+    font-size: 25px;
+  }
+  .spark {
+    right: 10%;
+    bottom: 6%;
+    width: 43px;
+    height: 43px;
+    font-size: 35px;
+  }
+  .dot {
+    bottom: 14%;
+    left: 20%;
+    width: 12px;
+    height: 12px;
+  }
+
+  .copy {
+    align-self: start;
+    max-width: 440px;
+  }
+  .copy h1 {
+    font-size: clamp(35px, 10vw, 48px);
+  }
+  .copy p {
+    max-width: 340px;
+    margin-top: 13px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .actions {
+    gap: 10px;
+    max-width: 345px;
+  }
+  .action {
+    min-height: 49px;
+    padding: 10px 16px 13px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    gap: 11px;
+    padding-top: 25px;
+  }
+  .art {
+    height: 209px;
+  }
+  .chart {
+    left: 3%;
+  }
+  .coin {
+    right: 6%;
+  }
+  .copy h1 {
+    font-size: 35px;
+  }
+  .copy p {
+    font-size: 14px;
+  }
+  .action {
+    min-height: 47px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}

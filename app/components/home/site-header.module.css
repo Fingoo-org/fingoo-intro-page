@@ -1,0 +1,62 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 74px;
+  border-bottom: 1px solid #edf0ef;
+  background: #fff;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--mint);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #697977;
+}
+
+.link:hover {
+  color: #1d746d;
+}
+
+.download {
+  min-height: 42px;
+  padding: 9px 18px 12px;
+  font-size: 14px;
+  --bevel-size: 4px;
+}
+
+@media (max-width: 760px) {
+  .header {
+    height: 60px;
+  }
+  .brand {
+    font-size: 29px;
+  }
+  .link {
+    display: none;
+  }
+  .download {
+    min-height: 39px;
+    padding: 8px 14px 11px;
+    font-size: 13px;
+  }
+}
